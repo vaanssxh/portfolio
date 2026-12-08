@@ -211,6 +211,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
     document.addEventListener('mouseover', (e) => {
+      // Rest the follower + trail over the sticky header so they can't drift
+      // across the small uppercase nav labels. Header links keep the native
+      // pointer (see setCursorState), so the quiet dot is all that shows.
+      document.body.classList.toggle(
+        'cursor-header',
+        !!(e.target.closest && e.target.closest('.site-header'))
+      );
       const el = e.target.closest
         ? e.target.closest('a, button, .menu-toggle, .back-top, input, textarea, .project-media')
         : null;

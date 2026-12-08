@@ -190,6 +190,7 @@ ul, ol { list-style: none; }
   pointer-events: none;
   z-index: 9997;
   opacity: 0;
+  transition: opacity 0.2s;
 }
 
 .cursor-trail-dot {
@@ -277,9 +278,19 @@ body.cursor-media .cursor-dot {
   .cursor-dot, .cursor-follower, .cursor-trail, .cursor-trail-dot { display: none !important; }
 }
 
+/* Header rest state: while the pointer is anywhere inside the sticky header,
+   the lagging follower and motion trail go quiet so they don't drift over the
+   small uppercase nav labels. The instant dot (the real pointer) stays. Header
+   links keep the native pointer (see setCursorState), so this is purely visual. */
+body.cursor-header .cursor-follower {
+  width: 12px; height: 12px;
+  border-color: var(--border);
+  background: transparent;
+}
+body.cursor-header .cursor-trail { opacity: 0; }
+
 /* Scroll-triggered glow for interactive elements */
 body.scrolled a,
-body.scrolled .nav-links,
 body.scrolled .cta-link,
 body.scrolled .sidebar-link:hover,
 body.scrolled .form-submit,
@@ -288,7 +299,6 @@ body.scrolled .back-top {
 }
 
 body.scrolled a::after,
-body.scrolled .nav-links::before,
 body.scrolled .cta-link::after {
   opacity: 1;
 }
@@ -637,19 +647,26 @@ body.scrolled .site-header {
   background: var(--accent);
 }
 
-.nav-links {
-  border: 1px solid var(--border);
-  padding: 5px 14px;
+/* Subtle hover underline for every nav link. Uses ::before (not ::after) so the
+   site-wide `body.scrolled a::after` glow rule never forces it visible. */
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
 }
 
+.nav-link.active::before { opacity: 0; }
+
 @media (prefers-reduced-motion: no-preference) {
+  .nav-link { transition: color 0.2s; }
+  .nav-link::before { transition: opacity 0.2s; }
   .nav-link:hover { color: var(--text); }
-  .nav-links { transition: background 0.2s, border-color 0.2s, color 0.2s; }
-  .nav-links:hover {
-    background: var(--accent-bg);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+  .nav-link:hover::before { opacity: 1; }
 }
 
 /* Mobile menu toggle */
@@ -2290,10 +2307,6 @@ body.scrolled .footer-links a {
 
 body.scrolled .nav-link {
   color: var(--text);
-}
-
-body.scrolled .nav-link::after {
-  opacity: 1;
 }
 
 /* Enhanced hover state for featured story actions */
