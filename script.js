@@ -1,5 +1,10 @@
 'use strict';
 
+// Mark that JS is active so the CSS can hold .reveal elements in their
+// pre-reveal (hidden) state. Without JS the <html> never gains .js, so the
+// page renders fully visible and no content is left stranded invisible.
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -14,21 +19,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ─── Scroll Progress Bar ───────────────────────────
   const progressBar = document.querySelector('.progress-bar');
-  if (progressBar && !reduceMotion) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        // The header "scrolled" state is a static color/border change, so it is
+        // applied even under reduced motion; the progress bar stays gated.
+        document.body.classList.toggle('scrolled', window.scrollY > 50);
+        if (progressBar && !reduceMotion) {
           const max = document.documentElement.scrollHeight - window.innerHeight;
           const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
           progressBar.style.width = pct + '%';
-          document.body.classList.toggle('scrolled', window.scrollY > 50);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-  }
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
 
   // ─── Custom Cursor (dot + lagged follower + motion trail) ──
   const cursorDot = document.querySelector('.cursor-dot');
@@ -181,9 +188,13 @@ document.addEventListener('DOMContentLoaded', () => {
       STATE_CLASSES.forEach(c => document.body.classList.remove(c));
       if (followerLabel) followerLabel.textContent = '';
       if (!el) return;
+      // Header links keep the native pointer (no pill, no label); the
+      // .menu-toggle button below still gets cursor-btn.
+      if (el.closest && el.closest('.site-header') && el.tagName === 'A') return;
       if (el.matches('button, .menu-toggle, .back-top, .form-submit')) {
         document.body.classList.add('cursor-btn');
-      } else if (el.classList && el.classList.contains('project-media')) {
+      } else if ((el.classList && el.classList.contains('project-media'))
+        || (el.tagName === 'A' && el.querySelector('.project-media'))) {
         document.body.classList.add('cursor-media');
         if (followerLabel) followerLabel.textContent = 'VIEW PROJECT ↗';
       } else if (el.tagName === 'A') {
@@ -279,20 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ─── Scroll Reveal ──────────────────────────────────
-  const revealElements = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealElements.forEach(element => revealObserver.observe(element));
-  } else {
-    revealElements.forEach(element => element.classList.add('is-visible'));
-  }
+  revealElements(document.querySelectorAll('.reveal'));
 
   // ─── Active Nav Tracking ────────────────────────────
   if ('IntersectionObserver' in window) {
@@ -359,13 +357,39 @@ document.addEventListener('DOMContentLoaded', () => {
   initGitHubArchive();
 });
 
+// ─── Shared Scroll-Reveal Observer ──────────────────
+// Observes any .reveal / .reveal-* elements once, revealing them as they enter
+// the viewport. Under reduced motion (or when IntersectionObserver is missing)
+// the elements are shown immediately instead. A single shared observer instance
+// is reused so the page body and the GitHub archive renderer never stack
+// duplicate observers.
+const revealObserverOptions = { threshold: 0.12, rootMargin: '0px 0px -35px 0px' };
+let revealObserver = null;
+function revealElements(elements) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduced) {
+    elements.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, revealObserverOptions);
+  }
+  elements.forEach(el => revealObserver.observe(el));
+}
+
 /**
  * Fetches public repositories from the GitHub API for username "vaansh",
  * caches them in localStorage, and renders an editorial archive grid.
  * Excludes the portfolio repo itself and any forked repos.
  */
 function initGitHubArchive() {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const USERNAME = 'vaanssxh';
   const CACHE_KEY = `gh_repos_${USERNAME}`;
   const CACHE_TTL = 30 * 60 * 1000;
@@ -467,15 +491,7 @@ function initGitHubArchive() {
     }
     archiveContainer.innerHTML = repos.map((r, i) => renderEntry(r, i)).join('');
 
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      const newReveals = archiveContainer.querySelectorAll('.reveal');
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
-      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-      newReveals.forEach(el => obs.observe(el));
-    } else {
-      archiveContainer.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
-    }
+    revealElements(archiveContainer.querySelectorAll('.reveal'));
   }
 
   async function bootstrap() {

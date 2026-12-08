@@ -61,10 +61,20 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal,
+  .reveal-img,
+  .reveal-fact {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   .loading-dot { animation: none !important; }
   .wire-track { animation: none !important; }
   .progress-bar { display: none !important; }
+  /* Static header: the scrolled-state color/border change is not motion, so it
+     still applies — just without a transition. !important so this top-of-file
+     override beats the base .site-header transition declared later. */
+  .site-header { transition: none !important; }
   /* Reduced-motion accessible fallback: keep a static, immediately-tracking dot;
      disable only the lagging follower and the motion trail. */
   .cursor-follower, .cursor-trail, .cursor-trail-dot { display: none !important; }
@@ -197,15 +207,22 @@ body.has-cursor .cursor-dot,
 body.has-cursor .cursor-follower,
 body.has-cursor .cursor-trail { opacity: 1; }
 
-/* Hide the native cursor ONLY when the custom cursor is actually active and motion
-   is allowed. JS adds .cursor-hidden-native exclusively in the full desktop path
-   (fine pointer + hover, no reduced motion), so on touch / unsupported / reduced
-   motion the native cursor is never stripped. The `*` + !important overrides the
-   page's own `cursor: pointer` rules so no native arrow reappears over links. */
-@media (prefers-reduced-motion: no-preference) {
-  body.cursor-hidden-native,
-  body.cursor-hidden-native * { cursor: none !important; }
-}
+/* Hide the native cursor whenever JS has activated the custom cursor, including
+   the reduced-motion path (static dot only). The class is added only by script.js
+   after real mouse-capability is confirmed (media queries or detected movement),
+   so touch / unsupported devices never get it; the `pointer: coarse` block
+   below also hides the overlay elements themselves. The `*` + !important
+   overrides the page's own `cursor: pointer` rules so no native arrow
+   reappears over links. */
+body.cursor-hidden-native,
+body.cursor-hidden-native * { cursor: none !important; }
+
+/* Header links opt back into the native pointer: the desktop wordmark / nav and
+   the mobile overlay .primary-nav (which nests inside .site-header). Equal
+   specificity to the kill-switch above but later in source, so it wins — these
+   links keep the normal arrow instead of being hidden. The .menu-toggle button
+   in the header still gets the cursor-btn treatment via the JS branch. */
+.site-header a { cursor: auto !important; }
 
 /* Generic interactive (inputs, textareas, other focusables) */
 body.cursor-active .cursor-dot {
@@ -356,17 +373,50 @@ body.scrolled .cta-link::after {
   margin: 0 4px;
 }
 
-/* ── Reveal ── */
-.reveal {
+/* ── Reveal ─────────────────────────────────────
+   Hidden initial states apply only when JS is active
+   (html.js). With JS off — or when IntersectionObserver is
+   unavailable — the script applies .is-visible immediately, so
+   content is never stuck hidden. The .is-visible selectors keep
+   the html.js prefix so they outrank the hidden states above. */
+
+html.js .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
 }
 
-.reveal.is-visible {
+html.js .reveal-img {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s var(--ease-in-out), transform 0.55s var(--ease-in-out);
+}
+
+html.js .reveal-fact {
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-out);
+  transition-delay: 0.12s;
+}
+
+html.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
+
+html.js .reveal-img.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js .reveal-fact.is-visible {
+  opacity: 1;
+}
+
+/* Certificate clipping stagger (subtle cascade, ≤ 240ms) */
+.cert-row > .cert-clipping:nth-child(1) { transition-delay: 0s; }
+.cert-row > .cert-clipping:nth-child(2) { transition-delay: 0.06s; }
+.cert-row > .cert-clipping:nth-child(3) { transition-delay: 0.12s; }
+.cert-row > .cert-clipping:nth-child(4) { transition-delay: 0.18s; }
 
 /* ── Double Rule (editorial detail) ── */
 .double-rule {
@@ -494,6 +544,22 @@ body.scrolled .cta-link::after {
   background: rgba(242, 238, 229, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-soft);
+  /* The scrolled state is a static color/border change, so it is safe to
+     transition it; the transition is disabled under reduced motion above. */
+  transition: background-color 0.3s var(--ease-in-out),
+              border-color 0.3s var(--ease-in-out),
+              box-shadow 0.3s var(--ease-in-out);
+  /* Without backdrop-filter support, the 0.96 paper above reads as solid,
+     so it doubles as the fallback — no separate rule needed. */
+}
+
+/* Scrolled state: slightly more translucent paper + firmer border. Fixed
+   element, so no layout shift; z-index 50 unchanged. */
+body.scrolled .site-header {
+  background: rgba(242, 238, 229, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(25, 23, 19, 0.04);
 }
 
 .header-inner {
@@ -1110,6 +1176,22 @@ body.scrolled .cta-link::after {
 
 .featured-story-art {
   position: relative;
+}
+
+/* Media block wrapped in a link so the preview/CTA is genuinely navigable.
+   The anchor is block-level and unstyled so the `.project-media` figure inside
+   keeps its exact layout; the global `a` defaults (text-decoration:none) plus
+   `color: inherit` keep the figure visuals unchanged. A clearly visible focus
+   outline sits just outside the 2px ink border for keyboard users. */
+.project-media-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-media-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* CSS-built project visual */
@@ -2301,6 +2383,12 @@ body.scrolled .back-top {
 
   .site-header {
     backdrop-filter: none;
+    background: rgba(242, 238, 229, 0.96);
+  }
+
+  body.scrolled .site-header {
+    backdrop-filter: none;
+    background: rgba(242, 238, 229, 0.96);
   }
 
   .menu-toggle {

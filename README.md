@@ -8,7 +8,7 @@ The design is modeled after a developer's independent publication: dense asymmet
 
 - **Retro editorial publication layout** — oversized masthead, ruled identity strip, asymmetric lead story, editorial sidebar with dotted leaders, typographic certificate clippings, numbered sections, small red markers
 - **Wire ticker** — scrolling factual strip between the masthead and front page (no invented statistics)
-- **Interactions** — page entrance animation, scroll progress bar, custom delayed cursor with motion trail (fine-pointer only), scroll reveal animations, hover interactions
+- **Interactions** — page entrance animation, scroll progress bar, custom delayed cursor with motion trail (desktop; a mouse-detection fallback activates it even when media queries report no fine pointer; reduced-motion users get a static dot only), scroll reveal animations, a sticky header that gains a slightly more translucent paper tone and a firmer bottom border once the page is scrolled, hover interactions
 - **GitHub integration** — auto-discovers public repositories via GitHub REST API v3, rendered as numbered editorial entries in the Projects section
 - **Responsive** — breakpoints at 1400px, 900px, 700px, and 390px
 - **Accessible** — skip-link, ARIA attributes, focus states, `prefers-reduced-motion` support
@@ -80,13 +80,20 @@ auto-loaded GitHub repositories rendered as numbered editorial entries. There is
 
 ### Featured stories
 
-1. **001 Finaurial** — `.featured-story` magazine layout with a CSS-built `.project-visual` block
-   (no image file required), fact-file box, and live URL. Description: "Finance management for
-   aura farmers."
-2. **002 Univxrse** — `.featured-story.featured-project-002` with a real preview image
-   (`.project-media` + `.project-media-img`) and a designed CSS fallback (`.project-media-fallback`)
-   shown automatically if the image fails to load. Fact-file lists language, stack, live URL, and
-   repository link.
+1. **001 Finaurial** — `.featured-story` magazine layout with a real preview image
+   (`.project-media` + `.project-media-img`) and a designed CSS fallback
+   (`.project-media-fallback` / `.project-visual-inner`) shown automatically if the image fails to
+   load. The whole preview is wrapped in a `.project-media-link` anchor so the artwork itself is the
+   "visit project" CTA (opens `https://finaurial.vercel.app/`). Fact-file box, live URL, and repo
+   link. Description: "Finance management for aura farmers."
+2. **002 Univxrse** — `.featured-story.featured-project-002` with the same structure: a real
+   preview image (`.project-media` + `.project-media-img`), a CSS fallback
+   (`.project-media-fallback`) shown automatically if the image fails, and the `.project-media-link`
+   anchor wrapping the artwork so it opens `https://univxrse.vercel.app/`. Fact-file lists language,
+   stack, live URL, and repository link.
+
+Both featured previews open in a new tab (`target="_blank" rel="noopener noreferrer"`) and are
+keyboard-focusable with a visible focus outline.
 
 ### Numbered auto-entries (003+)
 
@@ -117,9 +124,23 @@ const EXCLUDE = new Set(['portfolio', 'finaurial', 'univxrse']);
 
 A delayed cursor integrates a small solid dot (near-instant), a larger lagging follower, and a
 fixed-count motion trail. On hover the follower expands and shows a monospace label — `VIEW ↗`
-(internal links), `OPEN ↗` (external links), `VIEW PROJECT ↗` (project imagery), or a vermilion
-fill for buttons — with a subtle click compression. Fine-pointer only; disabled on touch and under
-`prefers-reduced-motion`.
+(internal links), `OPEN ↗` (external links), `VIEW PROJECT ↗` (the featured project previews), or a
+vermilion fill for buttons — with a subtle click compression.
+
+The cursor is desktop-oriented: it activates when a fine pointer is detected, and a
+mouse-movement-detection fallback activates it even when `(pointer: fine)` / `(hover: hover)` report
+false (a known Windows/Brave quirk). It is hidden entirely on touch devices. Under
+`prefers-reduced-motion` it still activates, but only the static dot tracks the pointer — the
+follower and trail are disabled. In every active case the native cursor is hidden
+(`cursor: none`) so the overlay is the only pointer; the `pointer: coarse` media block also hides
+the overlay elements themselves as a safety net.
+
+**Header and navigation links are an exception.** The wordmark, the five nav links, and the mobile
+menu overlay all keep the native pointer and show no pill/label — the cursor overlay is reserved
+for buttons, external/certificate/contact links, and the featured project previews ("VIEW PROJECT
+↗"). This is enforced at the source in the cursor delegation in `script.js` (header links return
+early) plus a `.site-header a { cursor: auto }` rule, so the native arrow never disappears over the
+navigation.
 
 ---
 
@@ -236,6 +257,6 @@ All colors, fonts, and spacing use CSS custom properties on `:root` in `style.cs
 
 - Google Fonts (Bodoni Moda, DM Sans, IBM Plex Mono) are loaded from `fonts.googleapis.com`; system fallbacks are defined in the font stacks.
 - The wire ticker is a CSS-only marquee (45 s linear infinite `translateX`); no JS is required for it.
-- All reveal animations use `IntersectionObserver` and are disabled when `prefers-reduced-motion: reduce` is active.
+- All reveal animations use a single shared `IntersectionObserver` and are disabled when `prefers-reduced-motion: reduce` is active. Hidden initial states are gated behind an `html.js` class that only `script.js` adds, so with JavaScript disabled (or `IntersectionObserver` unavailable) every `.reveal`, `.reveal-img` and `.reveal-fact` element renders fully visible immediately — content is never stranded invisible.
 - The GitHub archive feature requires an internet connection and makes unauthenticated API calls (60 requests/hour limit). Results are cached in `localStorage` for 30 minutes.
 - No university name, project metrics, visitor counts, or professional experience have been invented. All certificate links are to genuine verification URLs.
