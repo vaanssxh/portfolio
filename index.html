@@ -4,478 +4,609 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#F2EEE5">
   <meta name="description"
-    content="Vansh Patel — Full-stack developer, Python programmer, AI enthusiast, and cybersecurity explorer.">
+    content="Vansh Patel — The Build Log. A developer's publication on software, code, and craft.">
   <meta name="author" content="Vansh Patel">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Vansh Patel — Developer Portfolio">
-  <meta property="og:description" content="Building digital experiences through code, curiosity and purpose.">
+  <meta property="og:title" content="Vansh Patel — The Build Log">
+  <meta property="og:description" content="A developer's publication on software, code, and craft.">
   <meta property="og:image" content="assets/profile.jpg">
-  <title>Vansh Patel — Developer</title>
+  <title>Vansh Patel — The Build Log</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
-<body>
+<body class="page-entrance">
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"><span class="cursor-follower-label"></span></div>
+  <div class="cursor-trail" aria-hidden="true">
+    <span class="cursor-trail-dot"></span>
+    <span class="cursor-trail-dot"></span>
+    <span class="cursor-trail-dot"></span>
+    <span class="cursor-trail-dot"></span>
+    <span class="cursor-trail-dot"></span>
+    <span class="cursor-trail-dot"></span>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- ═══════ STICKY NAV BAR ═══════ -->
   <header class="site-header" id="top">
-    <div class="container header-wrap">
-      <a class="wordmark" href="#home" aria-label="Vansh home">VANSH<span>.</span></a>
+    <div class="container header-inner">
+      <a class="masthead-wordmark" href="#front" aria-label="The Build Log — home">
+        <span class="mw-name">VANSH</span>
+        <span class="mw-dash" aria-hidden="true">—</span>
+        <span class="mw-sub">THE BUILD LOG</span>
+      </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"
         aria-controls="primary-nav">
         <span></span><span></span>
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <a href="#home" class="nav-link active">Front Page</a>
+        <a href="#front" class="nav-link active">Front Page</a>
         <a href="#projects" class="nav-link">Projects</a>
-        <a href="#profile" class="nav-link">Profile</a>
-        <a href="#certifications" class="nav-link">Certificates</a>
-        <a href="#contact" class="nav-link nav-contact">Contact <span aria-hidden="true">↗</span></a>
+        <a href="#report" class="nav-link">Report</a>
+        <a href="#certificates" class="nav-link">Profile</a>
+        <a href="#contact" class="nav-link nav-links">Links</a>
       </nav>
     </div>
   </header>
 
+  <!-- ═══════ WIRE TICKER ═══════ -->
+  <div class="wire-ticker" aria-hidden="true">
+    <div class="wire-track">
+      <span class="wire-item">VANSH PATEL</span><span class="wire-sep">·</span>
+      <span class="wire-item">B.TECH CSE · EXPECTED 2029</span><span class="wire-sep">·</span>
+      <span class="wire-item">FULL-STACK DEVELOPER</span><span class="wire-sep">·</span>
+      <span class="wire-item">PYTHON PROGRAMMER</span><span class="wire-sep">·</span>
+      <span class="wire-item">MERN STACK</span><span class="wire-sep">·</span>
+      <span class="wire-item">AI &amp; CYBERSECURITY</span><span class="wire-sep">·</span>
+      <span class="wire-item">08 CERTIFICATIONS · 2024—2026</span><span class="wire-sep">·</span>
+      <span class="wire-item">GITHUB: @vaanssxh</span><span class="wire-sep">·</span>
+      <span class="wire-item">VANSH PATEL</span><span class="wire-sep">·</span>
+      <span class="wire-item">B.TECH CSE · EXPECTED 2029</span><span class="wire-sep">·</span>
+      <span class="wire-item">FULL-STACK DEVELOPER</span><span class="wire-sep">·</span>
+      <span class="wire-item">PYTHON PROGRAMMER</span><span class="wire-sep">·</span>
+      <span class="wire-item">MERN STACK</span><span class="wire-sep">·</span>
+      <span class="wire-item">AI &amp; CYBERSECURITY</span><span class="wire-sep">·</span>
+      <span class="wire-item">08 CERTIFICATIONS · 2024—2026</span><span class="wire-sep">·</span>
+      <span class="wire-item">GITHUB: @vaanssxh</span><span class="wire-sep">·</span>
+    </div>
+  </div>
+
   <main id="main">
-    <!-- HERO / FRONT PAGE -->
-    <section class="hero section-shell" id="home" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-name reveal" id="hero-title">VANSH PATEL</h1>
-          <p class="hero-title reveal"><em>Full-Stack Developer · Python Programmer</em></p>
-          <p class="hero-headline reveal">
-            <em>"I build things with code, curiosity and purpose."</em>
-          </p>
-          <p class="hero-description reveal">
-            I'm a Computer Science student exploring the intersection of software development,
-            Python, artificial intelligence, automation and cybersecurity.
-          </p>
-          <div class="hero-actions reveal">
-            <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-footnote reveal">
-            <span class="mono-label">CURRENTLY</span>
-            <span>Pursuing B.Tech CSE • Expected 2029 • New Delhi, India</span>
-          </div>
-        </div>
-        <div class="hero-visual reveal">
-          <div class="portrait-frame">
-            <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Vansh Patel" fetchpriority="high">
-            <div class="portrait-fallback" aria-hidden="true"><span>V.</span><small>YOUR PHOTO<br>GOES HERE</small>
-            </div>
-          </div>
-          <div class="portrait-caption"><span class="caption-line"></span><span>VANSH PATEL / DEVELOPER</span><span
-              class="caption-index">01</span></div>
-          <span class="visual-coordinate" aria-hidden="true">Independent<br>by design</span>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#about"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
-    </section>
 
-    <!-- ABOUT -->
-    <section class="section section-about" id="about" aria-labelledby="about-title">
+    <!-- ═══════ FRONT PAGE ═══════ -->
+    <section class="front-page" id="front" aria-labelledby="front-title">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">01 · ABOUT</p>
-          <h2 id="about-title">Curiosity is where<br><em>everything starts.</em></h2>
-        </div>
-        <div class="about-grid">
-          <p class="about-lead reveal">I'm a technology enthusiast who likes understanding how things work — and then
-            building something useful with what I learn.</p>
-          <div class="about-body reveal">
-            <p>I'm currently pursuing a B.Tech in Computer Science and Engineering, with an expected graduation in 2029.
-              My interests span full-stack web development, Python programming, automation, artificial intelligence, and
-              cybersecurity.</p>
-            <p>I enjoy experimenting with new technologies, solving practical problems, and exploring how digital
-              products can be made more useful, efficient, and secure. I see learning as an advantage: there is always
-              another concept to understand and another problem worth taking on.</p>
-            <div class="about-meta">
-              <div><span class="mono-label">FOCUS</span><strong>Build · Explore · Improve</strong></div>
-              <div><span class="mono-label">LOCATION</span><strong>New Delhi, India</strong></div>
-            </div>
+
+        <div class="front-masthead reveal">
+          <span class="fm-edition">A DEVELOPER'S PUBLICATION · EST. 2024</span>
+          <h1 id="front-title" class="fm-name">VANSH<span class="fm-name-accent"> PATEL</span></h1>
+          <div class="fm-identity" aria-label="Identity strip">
+            <span class="fm-identity-item">FULL-STACK DEVELOPER</span>
+            <span class="fm-identity-item">PYTHON PROGRAMMER</span>
+            <span class="fm-identity-item">AI &amp; CYBERSECURITY</span>
+            <span class="fm-identity-center">Building the things that interest me.</span>
           </div>
         </div>
+
+        <div class="front-body">
+          <div class="front-lead">
+            <p class="front-dek reveal">
+              <em>"I build things with code, curiosity and purpose."</em>
+            </p>
+            <p class="front-copy reveal">
+              A Computer Science student exploring the intersection of software development,
+              Python, artificial intelligence, automation and cybersecurity. This publication
+              tracks projects, learning, and the process of building.
+            </p>
+
+            <p class="front-byline reveal">
+              By <strong>Vansh Patel</strong> · B.Tech CSE · Expected 2029
+            </p>
+
+            <div class="front-meta-grid reveal">
+              <div class="meta-cell">
+                <span class="meta-label">EDUCATION</span>
+                <p>B.Tech CSE · Currently pursuing · Expected 2029</p>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">LANGUAGES</span>
+                <p>English · Hindi</p>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">LINKS</span>
+                <p>
+                  <a href="https://github.com/vaanssxh" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="meta-sep" aria-hidden="true">/</span>
+                  <a href="https://www.linkedin.com/in/vansh-patel-ahd" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                </p>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">STATUS</span>
+                <p>Building · Learning · Shipping</p>
+              </div>
+            </div>
+
+            <div class="front-cta reveal">
+              <a class="cta-link" href="#projects">Read the featured story — Finaurial
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="front-figure reveal">
+            <div class="portrait-frame">
+              <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Vansh Patel"
+                fetchpriority="high">
+              <div class="portrait-fallback" aria-hidden="true">
+                <span>V.</span>
+                <small>YOUR PHOTO<br>GOES HERE</small>
+              </div>
+            </div>
+            <figcaption class="figure-caption">
+              <span class="fig-bar" aria-hidden="true"></span>
+              <span>FIG. 01 — VANSH PATEL / DEVELOPER</span>
+              <span class="fig-index">01</span>
+            </figcaption>
+          </figure>
+
+          <aside class="front-sidebar" aria-label="Section index">
+            <div class="sidebar-section">
+              <p class="sidebar-title">INDEX</p>
+              <a class="sidebar-link" href="#projects">Projects <span class="sidebar-arrow">→</span></a>
+              <a class="sidebar-link" href="#report">Report <span class="sidebar-arrow">→</span></a>
+              <a class="sidebar-link" href="#certificates">Profile <span class="sidebar-arrow">→</span></a>
+              <a class="sidebar-link" href="#contact">Letters <span class="sidebar-arrow">→</span></a>
+            </div>
+            <div class="sidebar-section">
+              <p class="sidebar-title">CONNECT</p>
+              <a class="sidebar-link" href="https://github.com/vaanssxh" target="_blank"
+                rel="noopener noreferrer">GitHub <span class="sidebar-arrow">↗</span></a>
+              <a class="sidebar-link" href="https://www.linkedin.com/in/vansh-patel-ahd" target="_blank"
+                rel="noopener noreferrer">LinkedIn <span class="sidebar-arrow">↗</span></a>
+              <a class="sidebar-link" href="mailto:vanshgrowws@gmail.com">Email <span
+                  class="sidebar-arrow">↗</span></a>
+            </div>
+            <div class="sidebar-section">
+              <p class="sidebar-title">COLOPHON</p>
+              <p class="sidebar-link" style="font-size:11px; color:var(--text-muted); font-style:normal;">
+                Set in Bodoni Moda &amp; DM Sans<br>Published 2024 — Ongoing
+              </p>
+            </div>
+          </aside>
+        </div>
+
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- ═══════ PROJECTS ═══════ -->
     <section class="section section-projects" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">02 · SELECTED WORK</p>
-          <h2 id="projects-title">Things in <em>the making.</em></h2>
+        <div class="section-kicker-row reveal">
+          <span class="section-number">01</span>
+          <span class="section-kicker">PROJECTS</span>
+          <span class="section-rule" aria-hidden="true"></span>
         </div>
 
-        <div class="projects-grid">
-          <!-- FEATURED 001: FINAURATION -->
-          <article class="project-card project-card-large reveal project-feature" data-project-id="finaurial">
-            <div class="project-art" aria-hidden="true">
-              <span class="art-label">FEATURED / 01</span>
-              <div class="project-preview project-preview-finaurial">
-                <span>FINAURIAL</span>
+        <!-- Featured Story -->
+        <article class="featured-story featured-project-001">
+          <div class="featured-story-kicker reveal">
+            <span class="fs-label">FEATURED STORY</span>
+            <span class="fs-index">STORY 001</span>
+          </div>
+
+          <div class="featured-story-grid">
+            <div class="featured-story-art reveal">
+              <figure class="project-media project-media-001">
+                <img class="project-media-img"
+                  src="https://plain-apac-prod-public.komododecks.com/202612/08/sMCowlUtot9x74NdA9is/image.png"
+                  alt="Finaurial project preview"
+                  loading="lazy" decoding="async"
+                  width="1080" height="675">
+                <div class="project-media-fallback" aria-hidden="true">
+                  <div class="project-visual-inner">
+                    <span class="pv-name">FIN</span>
+                    <span class="pv-name-sub">NAURIAL</span>
+                    <span class="pv-rule"></span>
+                    <span class="pv-meta">MERN · PERSONAL FINANCE</span>
+                  </div>
+                </div>
+              </figure>
+              <span class="art-label">FIG. 02 — FINAURIAL</span>
+            </div>
+
+            <div class="featured-story-body">
+              <h2 id="projects-title" class="fs-title reveal">Finaurial<span
+                  class="fs-title-em">.</span></h2>
+              <p class="fs-dek reveal">Finance management for aura farmers.</p>
+
+              <div class="featured-facts reveal">
+                <h3 class="facts-label">FACT FILE</h3>
+                <dl class="fact-list">
+                  <div class="fact-row">
+                    <dt>Category</dt>
+                    <dd>Personal Finance Management</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Stack</dt>
+                    <dd>MongoDB · Express.js · React · Node.js</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Status</dt>
+                    <dd>Completed</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Live</dt>
+                    <dd><a href="https://finaurial.vercel.app/" target="_blank"
+                        rel="noopener noreferrer">finaurial.vercel.app ↗</a></dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="featured-story-actions reveal">
+                <a href="https://finaurial.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="link-btn">
+                  Visit the live project <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
+          </div>
+        </article>
 
-            <div class="project-info">
-              <div>
-                <span class="project-status">COMPLETED</span>
-                <h3>Finaurial</h3>
-                <p>
-                  Finance Management for aura farmers — a personal finance management system built using
-                  the MERN stack. Designed to help users manage their finances through a centralized
-                  digital platform.
-                </p>
+        <!-- 002 Univxrse (featured) -->
+        <article class="featured-story featured-project-002">
+          <div class="featured-story-kicker reveal">
+            <span class="fs-label">FEATURED PROJECT</span>
+            <span class="fs-index">PROJECT 002</span>
+          </div>
+
+          <div class="featured-story-grid">
+            <div class="featured-story-art reveal">
+              <figure class="project-media">
+                <img class="project-media-img"
+                  src="https://plain-apac-prod-public.komododecks.com/202612/08/R0ISxY0CVdpNk0US7OUG/image.png"
+                  alt="Univxrse project preview"
+                  loading="lazy" decoding="async"
+                  width="1080" height="675">
+                <div class="project-media-fallback" aria-hidden="true">
+                  <div class="project-visual-inner">
+                    <span class="pv-name">UNI</span>
+                    <span class="pv-name-sub">VXRSE</span>
+                    <span class="pv-rule"></span>
+                    <span class="pv-meta">TYPESCRIPT · NEXT.JS</span>
+                  </div>
+                </div>
+              </figure>
+              <span class="art-label">FIG. 03 — UNIVXRSE</span>
+            </div>
+
+            <div class="featured-story-body">
+              <h3 class="fs-title">Univxrse<span class="fs-title-em">.</span></h3>
+
+              <div class="featured-facts reveal">
+                <h3 class="facts-label">FACT FILE</h3>
+                <dl class="fact-list">
+                  <div class="fact-row">
+                    <dt>Language</dt>
+                    <dd>TypeScript</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Stack</dt>
+                    <dd>Next.js · React · Supabase · Tailwind CSS</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Live</dt>
+                    <dd><a href="https://univxrse.vercel.app" target="_blank"
+                        rel="noopener noreferrer">univxrse.vercel.app ↗</a></dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Repository</dt>
+                    <dd><a href="https://github.com/vaanssxh/univxrse" target="_blank"
+                        rel="noopener noreferrer">github.com/vaanssxh/univxrse ↗</a></dd>
+                  </div>
+                </dl>
               </div>
 
-              <a
-                class="project-arrow"
-                href="https://finaurial.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Finaurial live website"
-              >↗</a>
-            </div>
-
-            <div class="project-bottom">
-              <span>TECH STACK — MongoDB · Express · React · Node.js</span>
-              <a
-                href="https://finaurial.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >VIEW LIVE PROJECT ↗</a>
-            </div>
-          </article>
-
-          <!-- FEATURED 002: IN PROGRESS -->
-          <article class="project-card reveal project-featured" data-project-id="in-progress">
-            <div class="project-art art-type" aria-hidden="true">
-              <span class="art-label">PROJECT / 02</span>
-              <div class="type-composition">
-                <span>work</span>
-                <strong>in</strong>
-                <em>progress.</em>
+              <div class="featured-story-actions reveal">
+                <a href="https://github.com/vaanssxh/univxrse" target="_blank"
+                  rel="noopener noreferrer" class="link-btn">
+                  Open the repository <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
+          </div>
+        </article>
 
-            <div class="project-info">
-              <div>
-                <span class="project-status">IN PROGRESS</span>
-                <h3>In Progress</h3>
-                <p>
-                  Currently exploring new ideas and development approaches.
-                  Details will be shared when ready.
-                </p>
-              </div>
-              <span class="project-arrow" aria-hidden="true">↗</span>
+        <!-- 003+ GitHub projects (auto-loaded, numbered editorial entries) -->
+        <div class="archive-list" id="github-archive">
+          <div class="archive-loading">
+            <span class="loading-dot"></span>
+            <span class="loading-dot"></span>
+            <span class="loading-dot"></span>
+            <span class="loading-text">Fetching repositories…</span>
+          </div>
+        </div>
+        <p id="github-error" class="archive-error" role="alert" style="display:none;">
+          Unable to load repositories at this time. Check back later.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════ REPORT ═══════ -->
+    <section class="section section-report" id="report" aria-labelledby="report-title">
+      <div class="container">
+        <div class="section-kicker-row reveal">
+          <span class="section-number">02</span>
+          <span class="section-kicker">REPORT</span>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <h2 id="report-title" class="section-heading reveal">The <em>toolkit</em> &amp;
+          foundation.</h2>
+
+        <div class="skills-report">
+          <div class="skills-grid">
+            <div class="skill-col reveal">
+              <h3 class="skill-col-title">Frontend</h3>
+              <ul class="skill-list">
+                <li><span>HTML</span><small>Intermediate</small></li>
+                <li><span>CSS</span><small>Intermediate</small></li>
+                <li><span>JavaScript</span><small>Intermediate</small></li>
+                <li><span>React</span><small>Intermediate</small></li>
+              </ul>
             </div>
 
-            <div class="project-bottom">
-              <span>DEVELOPMENT UNDERWAY</span>
-              <span>COMING SOON</span>
+            <div class="skill-col reveal">
+              <h3 class="skill-col-title">Backend</h3>
+              <ul class="skill-list">
+                <li><span>Node.js</span><small>Intermediate</small></li>
+                <li><span>Express.js</span><small>Intermediate</small></li>
+              </ul>
             </div>
-          </article>
+
+            <div class="skill-col reveal">
+              <h3 class="skill-col-title">Programming</h3>
+              <ul class="skill-list">
+                <li><span>Python</span><small>Pro</small></li>
+                <li><span>Python Automation</span><small>Intermediate</small></li>
+              </ul>
+            </div>
+
+            <div class="skill-col reveal">
+              <h3 class="skill-col-title">AI</h3>
+              <ul class="skill-list">
+                <li><span>Prompt Engineering</span><small>Intermediate</small></li>
+              </ul>
+            </div>
+
+            <div class="skill-col reveal">
+              <h3 class="skill-col-title">Cybersecurity</h3>
+              <ul class="skill-list">
+                <li><span>Penetration Testing</span><small>Beginner</small></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="skills-note reveal">
+            <span class="meta-label">INTERESTS</span>
+            Full-stack development · Python programming · Artificial intelligence ·
+            Cybersecurity · Automation · Problem-solving · Exploring emerging technologies
+          </p>
         </div>
 
-        <!-- GitHub Archive -->
-        <div class="archive-section reveal">
-          <div class="archive-header">
-            <p class="section-kicker">ARCHIVE</p>
-            <h2 class="archive-title">GitHub <em>collection.</em></h2>
-            <p class="archive-note">
-              Auto-pulled from <a href="https://github.com/vaanssxh" target="_blank" rel="noopener noreferrer">@vaanssxh</a>.
-              Excludes this portfolio and forked repos.
-            </p>
-          </div>
-          <div id="github-archive" class="github-archive">
-            <div class="archive-loading">
-              <span class="loading-dot"></span>
-              <span class="loading-dot"></span>
-              <span class="loading-dot"></span>
-              <span class="loading-text mono-label">Fetching repositories…</span>
+        <div class="education-report">
+          <article class="education-entry reveal">
+            <div class="education-content">
+              <p class="education-period">Currently pursuing · Expected 2029</p>
+              <h3>B.Tech in Computer Science<br>and Engineering <em>(CSE)</em></h3>
+              <p class="education-desc">
+                Building a strong foundation in computer science while
+                exploring the technologies and disciplines that interest me most.
+              </p>
             </div>
-          </div>
-          <p id="github-error" class="archive-error" role="alert" style="display:none;">Unable to load repositories at this time. Check back later.</p>
+            <div class="education-year">
+              <span>2029</span>
+              <small>EXPECTED<br>GRADUATION</small>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS -->
-    <section class="section section-credentials" id="certifications" aria-labelledby="certifications-title">
-      <div class="container credentials-grid">
-        <div class="credentials-intro reveal">
-          <p class="section-kicker">03 · LEARNING LOG</p>
-          <h2 id="certifications-title">Learning, <em>documented.</em></h2>
-          <p>
-            Courses and certifications that have helped me build a broader foundation
-            across programming, AI, cybersecurity, and project work.
-          </p>
+    <!-- ═══════ PROFILE — CERTIFICATIONS ═══════ -->
+    <section class="section section-certificates" id="certificates"
+      aria-labelledby="certificates-title">
+      <div class="container">
+        <div class="section-kicker-row reveal">
+          <span class="section-number">03</span>
+          <span class="section-kicker">PROFILE — CERTIFICATIONS</span>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <h2 id="certificates-title" class="section-heading reveal">Learning, <em>documented.</em></h2>
 
-          <div class="credential-count">
+        <div class="cert-intro reveal">
+          <p>Courses and certifications that have helped build a broader foundation
+            across programming, AI, cybersecurity, and project work. Each entry
+            links to its verification page.</p>
+          <div class="cert-count">
             <strong>08</strong>
             <span>CERTIFICATIONS<br>2024 — 2026</span>
           </div>
         </div>
 
-        <div class="cert-list">
-          <!-- 2026 CERTIFICATIONS -->
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2026</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/c382646f670f71a26a4f398c219283f7"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Prompt Engineering for Generative AI: Build Better AI Prompts
-                </a>
-              </h3>
-              <p>IBM</p>
+        <div class="cert-gallery">
+          <div class="cert-year-group">
+            <h3 class="cert-year-label">2026</h3>
+            <div class="cert-row">
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">IBM</span>
+                <h4><a href="https://coursera.org/share/c382646f670f71a26a4f398c219283f7"
+                    target="_blank" rel="noopener noreferrer">Prompt Engineering for
+                    Generative AI: Build Better AI Prompts</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">IBM</span>
+                <h4><a href="https://coursera.org/share/e61627648106cf6f33a0545ecf79f98f"
+                    target="_blank" rel="noopener noreferrer">Python for Data
+                    Science &amp; AI: Hands-On Development</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
             </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/c382646f670f71a26a4f398c219283f7"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify Prompt Engineering certification">↗</a>
-          </article>
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2026</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/e61627648106cf6f33a0545ecf79f98f"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Python for Data Science & AI: Hands-On Development
-                </a>
-              </h3>
-              <p>IBM</p>
-            </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/e61627648106cf6f33a0545ecf79f98f"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify Python certification">↗</a>
-          </article>
-
-          <!-- 2025 CERTIFICATIONS -->
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2025</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/7ffdd4d467f0da909d940b0e7c1a7e1a"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  JavaScript DOM - Interactive and Dynamic Web Pages
-                </a>
-              </h3>
-              <p>Packt</p>
-            </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/7ffdd4d467f0da909d940b0e7c1a7e1a"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify JavaScript DOM certification">↗</a>
-          </article>
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2025</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/dc87b5e3a35352c772ad7eb8e99fb4dc"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Foundations of Cybersecurity
-                </a>
-              </h3>
-              <p>Google</p>
-            </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/dc87b5e3a35352c772ad7eb8e99fb4dc"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify Cybersecurity certification">↗</a>
-          </article>
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2025</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/db0d2e5ff5bc77a4ddadec6859c7abf8"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Agile Project Management
-                </a>
-              </h3>
-              <p>Google</p>
-            </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/db0d2e5ff5bc77a4ddadec6859c7abf8"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify Agile Project Management certification">↗</a>
-          </article>
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2025</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/aaf1d84c7c8d6a0eaa009a2c26e7bf02"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Getting Started with Git and GitHub
-                </a>
-              </h3>
-              <p>IBM</p>
-            </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/aaf1d84c7c8d6a0eaa009a2c26e7bf02"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify Git and GitHub certification">↗</a>
-          </article>
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2025</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/d0b259ce0e071e74b0c4f79ae7e7d556"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  The Structured Query Language (SQL)
-                </a>
-              </h3>
-              <p>University of Colorado Boulder</p>
-            </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/d0b259ce0e071e74b0c4f79ae7e7d556"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify SQL certification">↗</a>
-          </article>
-
-          <!-- 2024 CERTIFICATION -->
-
-          <article class="cert-item reveal">
-            <span class="cert-year">2024</span>
-            <div>
-              <h3>
-                <a class="cert-link"
-                   href="https://coursera.org/share/72c8861e42c6d9f0a506f99acea282ea"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Programming with Scratch
-                </a>
-              </h3>
-              <p>The Hong Kong University of Science and Technology</p>
-            </div>
-            <a class="cert-symbol"
-               href="https://coursera.org/share/72c8861e42c6d9f0a506f99acea282ea"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Verify Programming with Scratch certification">↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section class="section section-education" id="profile" aria-labelledby="education-title">
-      <div class="container education-layout">
-        <div class="section-heading reveal">
-          <p class="section-kicker">04 · THE FOUNDATION</p>
-          <h2 id="education-title">The learning <em>continues.</em></h2>
-        </div>
-        <article class="education-card reveal">
-          <div class="education-marker"><span></span><small>IN PROGRESS</small></div>
-          <div class="education-main">
-            <p class="education-date mono-label">CURRENTLY PURSUING <span>·</span> EXPECTED 2029</p>
-            <h3>B.Tech in Computer Science<br>and Engineering <em>(CSE)</em></h3>
-            <p>Building a strong foundation in computer science while exploring the technologies and disciplines that
-              interest me most.</p>
           </div>
-          <div class="education-side"><span class="education-year">2029</span><span
-              class="mono-label">EXPECTED<br>GRADUATION</span></div>
-        </article>
+
+          <div class="cert-year-group">
+            <h3 class="cert-year-label">2025</h3>
+            <div class="cert-row">
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">Packt</span>
+                <h4><a href="https://coursera.org/share/7ffdd4d467f0da909d940b0e7c1a7e1a"
+                    target="_blank" rel="noopener noreferrer">JavaScript DOM:
+                    Interactive and Dynamic Web Pages</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">Google</span>
+                <h4><a href="https://coursera.org/share/dc87b5e3a35352c772ad7eb8e99fb4dc"
+                    target="_blank" rel="noopener noreferrer">Foundations of
+                    Cybersecurity</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">Google</span>
+                <h4><a href="https://coursera.org/share/db0d2e5ff5bc77a4ddadec6859c7abf8"
+                    target="_blank" rel="noopener noreferrer">Agile Project
+                    Management</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">IBM</span>
+                <h4><a href="https://coursera.org/share/aaf1d84c7c8d6a0eaa009a2c26e7bf02"
+                    target="_blank" rel="noopener noreferrer">Getting Started
+                    with Git and GitHub</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">U. Colorado Boulder</span>
+                <h4><a href="https://coursera.org/share/d0b259ce0e071e74b0c4f79ae7e7d556"
+                    target="_blank" rel="noopener noreferrer">The Structured
+                    Query Language (SQL)</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="cert-year-group">
+            <h3 class="cert-year-label">2024</h3>
+            <div class="cert-row">
+              <article class="cert-clipping reveal">
+                <span class="cert-institution">HKUST</span>
+                <h4><a href="https://coursera.org/share/72c8861e42c6d9f0a506f99acea282ea"
+                    target="_blank" rel="noopener noreferrer">Programming with
+                    Scratch</a></h4>
+                <span class="cert-verify" aria-hidden="true">↗</span>
+              </article>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- ═══════ LETTERS / CONTACT ═══════ -->
     <section class="section section-contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-top reveal">
-          <p class="section-kicker">05 · START A CONVERSATION</p>
-          <p class="contact-aside">Good ideas get better<br>when they're shared.</p>
+        <div class="section-kicker-row reveal">
+          <span class="section-number">04</span>
+          <span class="section-kicker">LETTERS</span>
+          <span class="section-rule" aria-hidden="true"></span>
         </div>
-        <h2 class="contact-title reveal" id="contact-title">Have an idea?<br><em>Let's build something.</em></h2>
-        <div class="contact-bottom">
+        <h2 id="contact-title" class="section-heading contact-heading reveal">
+          Have an idea?<br><em>Write in.</em>
+        </h2>
+
+        <div class="contact-body">
           <div class="contact-copy reveal">
-            <p>I'm always interested in exploring new ideas, collaborating on interesting projects, and connecting with
-              people who enjoy building things.</p>
-            <a class="button button-primary"
-              href="mailto:vanshgrowws@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+            <p>
+              I'm always interested in exploring new ideas, collaborating on
+              interesting projects, and connecting with people who enjoy
+              building things.
+            </p>
+            <a class="cta-link" href="mailto:vanshgrowws@gmail.com">
+              vanshgrowws@gmail.com <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <div class="contact-details reveal">
-            <div class="contact-detail"><span class="mono-label">EMAIL</span><a
-                href="mailto:vanshgrowws@gmail.com">vanshgrowws@gmail.com <span>↗</span></a></div>
-            <div class="contact-detail"><span class="mono-label">GITHUB</span><a
-                href="https://github.com/vaanssxh" target="_blank"
-                rel="noopener noreferrer">github.com/vaanssxh <span>↗</span></a></div>
-            <div class="contact-detail"><span class="mono-label">LINKEDIN</span><a
-                href="https://www.linkedin.com/in/vansh-patel-ahd" target="_blank"
-                rel="noopener noreferrer">vansh-patel-ahd <span>↗</span></a></div>
+
+          <div class="contact-links reveal">
+            <div class="contact-link-item">
+              <span class="meta-label">GITHUB</span>
+              <a href="https://github.com/vaanssxh" target="_blank"
+                rel="noopener noreferrer">
+                github.com/vaanssxh <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="contact-link-item">
+              <span class="meta-label">LINKEDIN</span>
+              <a href="https://www.linkedin.com/in/vansh-patel-ahd" target="_blank"
+                rel="noopener noreferrer">
+                linkedin.com/in/vansh-patel-ahd <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
+
         <div class="contact-form-wrap reveal">
-          <div class="form-intro"><span class="mono-label">PREFER A QUICK NOTE?</span>
-            <p>This form opens your email app with the message ready to send. It does not submit data to a server.</p>
+          <div class="form-intro">
+            <span class="meta-label">PREFER A QUICK NOTE?</span>
+            <p>This form opens your email app with the message ready to send.
+              It does not submit data to a server.</p>
           </div>
           <form class="contact-form" id="contact-form">
-            <label><span>YOUR NAME</span><input type="text" name="name" autocomplete="name" placeholder="Name"
-                required></label>
-            <label><span>YOUR EMAIL</span><input type="email" name="email" autocomplete="email"
-                placeholder="you@example.com" required></label>
-            <label class="message-field"><span>YOUR MESSAGE</span><textarea name="message" rows="3"
+            <label><span>YOUR NAME</span><input type="text" name="name"
+              autocomplete="name" placeholder="Name" required></label>
+            <label><span>YOUR EMAIL</span><input type="email" name="email"
+              autocomplete="email" placeholder="you@example.com" required></label>
+            <label class="message-field"><span>YOUR MESSAGE</span><textarea
+                name="message" rows="3"
                 placeholder="Tell me what you're thinking..." required></textarea></label>
-            <button class="form-submit" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+            <button class="form-submit" type="submit">Prepare email
+              <span aria-hidden="true">↗</span></button>
           </form>
-          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          <p class="form-feedback" id="form-feedback" role="status"
+            aria-live="polite"></p>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ═══════ FOOTER ═══════ -->
   <footer class="site-footer">
     <div class="container footer-main">
-      <a class="wordmark" href="#home">VANSH<span>.</span></a>
-      <p>Made with curiosity<br>and a lot of learning.</p>
+      <div class="footer-brand">
+        <span class="footer-name">VANSH</span>
+        <span class="footer-sub">THE BUILD LOG</span>
+      </div>
+      <p class="footer-tagline">Made with curiosity<br>and a lot of learning.</p>
       <div class="footer-links">
         <a href="https://github.com/vaanssxh" target="_blank"
           rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/vansh-patel-ahd" target="_blank"
           rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="mailto:vanshgrowws@gmail.com">Email ↗</a>
       </div>
       <button class="back-top" type="button" aria-label="Back to top">↑</button>
     </div>
     <div class="container footer-legal">
       <span>© <span id="current-year">2026</span> VANSH. ALL RIGHTS RESERVED.</span>
-      <span>DESIGNED TO KEEP EVOLVING.</span>
+      <span>A DEVELOPER'S PUBLICATION</span>
     </div>
   </footer>
 </body>
